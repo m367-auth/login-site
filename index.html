@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- شريط التنقل العلوي -->
+    <nav class="navbar">
+        <div class="nav-links">
+            <span class="nav-item">الملف الشخصي</span>
+            <span class="nav-item">الإعدادات</span>
+            <span class="nav-item">المساعدة</span>
+        </div>
+        <div class="home-icon" onclick="goHome()" title="الرئيسية">
+            🏠
+        </div>
+    </nav>
+
+    <!-- صفحة تسجيل الدخول -->
+    <div id="login-page" class="container">
+        <div class="login-box">
+            <h2>تسجيل الدخول</h2>
+            
+            <div class="input-group">
+                <input type="text" id="login-username" placeholder=" " required>
+                <label>اسم المستخدم</label>
+            </div>
+            
+            <div class="input-group">
+                <input type="email" id="login-email" placeholder=" " required>
+                <label>البريد الإلكتروني</label>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="login-password" placeholder=" " required>
+                <label>كلمة المرور</label>
+            </div>
+            
+            <div id="login-error" class="error-message"></div>
+            
+            <button class="btn-primary" onclick="validateLogin()">تسجيل الدخول</button>
+            
+            <div class="links">
+                <a href="#" onclick="showForgot()">نسيت كلمة المرور؟</a>
+                <a href="#" onclick="showSignup()">إنشاء حساب</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة نسيت كلمة المرور -->
+    <div id="forgot-page" class="container hidden">
+        <div class="login-box">
+            <h2>استعادة كلمة المرور</h2>
+            <p class="info-text">أدخل بريدك الإلكتروني لاستلام رمز التحقق</p>
+            
+            <div class="input-group">
+                <input type="email" id="forgot-email" placeholder=" " required>
+                <label>البريد الإلكتروني</label>
+            </div>
+            
+            <div id="forgot-error" class="error-message"></div>
+            <div id="code-display" class="success-message hidden"></div>
+            
+            <button class="btn-primary" onclick="sendCode()">إرسال الرمز</button>
+            <button class="btn-secondary" onclick="showLogin()">رجوع</button>
+        </div>
+    </div>
+
+    <!-- صفحة إنشاء حساب -->
+    <div id="signup-page" class="container hidden">
+        <div class="login-box">
+            <h2>إنشاء حساب جديد</h2>
+            
+            <div class="input-group">
+                <input type="text" id="signup-name" placeholder=" " required>
+                <label>الاسم الكامل</label>
+            </div>
+            
+            <div class="input-group">
+                <input type="text" id="signup-username" placeholder=" " required>
+                <label>اسم المستخدم</label>
+            </div>
+            
+            <div class="input-group">
+                <input type="email" id="signup-email" placeholder=" " required>
+                <label>البريد الإلكتروني</label>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="signup-password" placeholder=" " required>
+                <label>كلمة المرور</label>
+            </div>
+            
+            <div class="input-group">
+                <input type="date" id="signup-birthdate" placeholder=" " required>
+                <label>تاريخ الميلاد</label>
+            </div>
+            
+            <div id="signup-error" class="error-message"></div>
+            
+            <button class="btn-primary" onclick="validateSignup()">تسجيل</button>
+            <button class="btn-secondary" onclick="showLogin()">رجوع</button>
+        </div>
+    </div>
+
+    <!-- صفحة النجاح -->
+    <div id="success-page" class="container hidden">
+        <div class="login-box">
+            <h2>تم تسجيل الدخول بنجاح!</h2>
+            <p>جاري تحويلك...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>معلومات تقنية</h4>
+                <p>IP الخاص بك: <span id="user-ip">جاري التحميل...</span></p>
+                <p>فكرة الموقع: منصة آمنة لتبادل المحتوى</p>
+            </div>
+            <div class="footer-section">
+                <h4>إعلان</h4>
+                <div class="ad-box">
+                    <p>🔒 احمِ خصوصيتك مع VPN المتميز</p>
+                    <button class="ad-btn">اعرف أكثر</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
